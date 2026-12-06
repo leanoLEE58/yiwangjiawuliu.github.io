@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>奕旺佳物流 · 遵义整车运输</title>
+  <meta name="description" content="奕旺佳物流：立足遵义 · 服务贵州及周边。纸厂货物、工厂设备、水泥原料、建材大宗。每车留磅单回单，月底在线对账，可开 9% 增值税专用发票。">
+  <meta name="theme-color" content="#ffffff">
+  
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACWUlEQVR42u3aTa0CQRCF0d5jA6QgFRtoQAUOWIMBEkgzoavunJdPwLvFmQU/43A6S9MNJxBAAkgACSAJIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkAASQBJAAkgACSAJIAEkgASQBJAAEkACSAJIAAkgASSAJIAEkAASQBJAAkgACSAJIAEkgASQBJAAEkACSAJIACkV0ONy3G0AAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQTQUkDPpX8AAQQQQAABBBBAAAEEEEAAAQTQBoCut/u2AQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEB+UAYQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEArAL09EEAAzbgpLgmgEoAm7gUQQPN66hgCaDGgH68G0K4BbXI4gHYKaKvDAdQe0FxdbmdaRUC9nj/TmgGaeFVMA+jzvboD6jttBOiZeLhNA6jZk5o6DSDTAAIIIIAAcmWAun1SkvEuzNv4xU9qwAeJfaf1+yoj9ZPoptPCvwszbXeAfBsPUJVDBz8bdRYBZFoioN8PXXZX2LQReejKo8KmjbBb158TNm3EHLoXnZhpo/vFm7r5RlKLf3vEvAACSAAJIAkgASSABJAEkAASQAJIAkgACSABJAEkgASQABJAEkACSAAJIAkgASSABJAEkAASQAJIAkgACSABJIAkgASQABJAEkD6Qy+jF0EHcLXaGgAAAABJRU5ErkJggg==">
+  <style>/* 公司主页。深蓝 + 琥珀，留白多、字大、动效轻。 */
+:root {
+  --navy: #0B2545;
+  --navy-2: #13315C;
+  --amber: #F5A524;
+  --ink: #1B2430;
+  --muted: #5B6776;
+  --line: #E3E8EF;
+  --soft: #F5F5F7;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --nav-h: 60px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+body.site {
+  margin: 0; color: var(--ink); background: #fff; font-size: 17px; line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: .01em;
+}
+a { color: var(--navy-2); }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.wrap.narrow { width: min(760px, 100% - 40px); }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: 8px; }
+:focus-visible { outline: 3px solid rgba(245, 165, 36, .6); outline-offset: 2px; }
+
+/* ---------- 顶部导航：滚动后变半透明磨砂 ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav-h); display: flex; align-items: center;
+  transition: background .35s var(--ease), box-shadow .35s var(--ease), backdrop-filter .35s; }
+.nav.scrolled { background: rgba(255, 255, 255, .78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(11, 37, 69, .08); }
+.nav-in { display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--amber); color: var(--navy); display: grid; place-items: center; flex: none; }
+.logo .ic { stroke-width: 2.3; }
+.brand-t b { display: block; font-size: 17px; line-height: 1.15; letter-spacing: .04em; }
+.brand-t small { display: block; font-size: 9.5px; letter-spacing: .16em; color: var(--muted); }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a { color: #3A4554; text-decoration: none; font-size: 14.5px; padding: 6px 10px; border-radius: 8px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--navy); background: rgba(11, 37, 69, .05); }
+
+/* ---------- 按钮 ---------- */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 15px;
+  font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: transform .2s var(--ease), background .25s, box-shadow .25s, color .25s; }
+.pill:active { transform: scale(.97); }
+.pill.big { padding: 13px 26px; font-size: 16.5px; }
+.pill.full { width: 100%; }
+.pill.amber { background: var(--amber); color: var(--navy); box-shadow: 0 6px 18px rgba(245, 165, 36, .28); }
+.pill.amber:hover { background: #F7B23F; box-shadow: 0 8px 24px rgba(245, 165, 36, .36); }
+.pill.navy { background: var(--navy); color: #fff; box-shadow: 0 6px 18px rgba(11, 37, 69, .2); }
+.pill.navy:hover { background: var(--navy-2); }
+.pill.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+.pill.ghost:hover { border-color: #C9D3E0; background: #FAFBFC; }
+.nav .pill { margin-left: 8px; }
+
+/* ---------- 首屏 ---------- */
+.hero { padding: calc(var(--nav-h) + 56px) 0 72px; overflow: hidden;
+  background: radial-gradient(900px 520px at 85% 0%, #E9EFF7 0%, rgba(233, 239, 247, 0) 70%), linear-gradient(180deg, #FAFBFC 0%, #fff 100%); }
+.hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.kicker { display: inline-block; margin: 0 0 18px; padding: 5px 12px; border-radius: 999px; background: #FFF4DE; color: #7a4b00; font-size: 14px; font-weight: 600; }
+.hero h1 { margin: 0 0 18px; font-size: clamp(38px, 5.6vw, 66px); line-height: 1.08; letter-spacing: -.02em; color: var(--navy); font-weight: 800; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta.center { justify-content: center; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 28px 0 0; }
+.facts li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: #3A4554; }
+.facts .ic { width: 16px; height: 16px; color: var(--amber); stroke-width: 2.4; }
+.hero-art { position: relative; }
+.route-art { width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 48px rgba(11, 37, 69, .12)); }
+.js .route-art #mainRoute { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+.route-art .pulse { opacity: 0; transform-origin: 205px 236px; }
+.hero-art.arrived .pulse { animation: pulse 1.8s var(--ease) 3; }
+@keyframes pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+.glass { position: absolute; right: 4%; bottom: -18px; display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 18px;
+  background: rgba(255, 255, 255, .82); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(227, 232, 239, .9); box-shadow: 0 16px 40px rgba(11, 37, 69, .12); font-size: 14px; color: #3A4554; }
+.glass b { color: var(--navy); font-size: 13px; letter-spacing: .06em; }
+.glass span { display: flex; align-items: center; gap: 6px; }
+.glass .ic { width: 16px; height: 16px; color: #1a7f37; stroke-width: 2.4; }
+
+/* ---------- 联系方式条 ---------- */
+.channels { padding: 40px 0 24px; }
+.channels p { margin: 0 0 16px; font-size: 14px; }
+.ch-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.ch { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 16px; background: var(--soft); color: var(--ink);
+  text-decoration: none; border: 1px solid transparent; font: inherit; cursor: pointer; text-align: left; transition: transform .25s var(--ease), background .25s, border-color .25s; }
+.ch:hover { transform: translateY(-2px); background: #fff; border-color: var(--line); box-shadow: 0 10px 24px rgba(11, 37, 69, .07); }
+.ch .ic { color: var(--navy-2); width: 22px; height: 22px; }
+.ch span { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.ch b { color: var(--navy); font-size: 15px; }
+
+/* ---------- 通用分区 ---------- */
+.sec { padding: 96px 0; }
+.sec.alt { background: var(--soft); }
+.sec-head { max-width: 640px; margin-bottom: 40px; }
+.sec-head.center { margin-left: auto; margin-right: auto; }
+.sec-head h2, .contact h2 { margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -.015em; color: var(--navy); font-weight: 800; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 18px; }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #B7791F; margin-bottom: 10px; }
+.eyebrow.light { color: var(--amber); }
+
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.svc { background: var(--soft); border-radius: 24px; padding: 28px 24px 30px; transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .3s; }
+.svc:hover { transform: translateY(-6px); background: #fff; box-shadow: 0 22px 50px rgba(11, 37, 69, .1); }
+.svc-ic { width: 52px; height: 52px; border-radius: 16px; background: var(--navy); color: var(--amber); display: grid; place-items: center; margin-bottom: 22px; }
+.svc-ic .ic { width: 26px; height: 26px; stroke-width: 1.9; }
+.svc h3, .why h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+.svc p, .why p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 40px; }
+.why .ic { width: 28px; height: 28px; color: var(--amber); margin-bottom: 12px; stroke-width: 2; }
+
+/* 线路：分段选择器 */
+.seg { position: relative; display: inline-flex; padding: 4px; border-radius: 12px; background: #EEF0F3; margin-bottom: 26px; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; font: inherit; font-size: 14.5px; padding: 7px 18px; border-radius: 9px; color: #3A4554; cursor: pointer; transition: color .25s; }
+.seg button[aria-pressed="true"] { color: var(--navy); font-weight: 600; }
+.seg-thumb { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(11, 37, 69, .12);
+  transition: transform .4s var(--ease), width .4s var(--ease); }
+.lane-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.lane { padding: 20px 22px; border-radius: 20px; border: 1px solid var(--line); background: #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+.lane[hidden] { display: none; }
+.lane:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(11, 37, 69, .08); border-color: #D3DBE6; }
+.lane-route { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--navy); }
+.lane-route b { white-space: nowrap; }
+.lane-line { position: relative; flex: 1; min-width: 30px; height: 2px; background: repeating-linear-gradient(90deg, #C9D3E0 0 6px, transparent 6px 11px); }
+.lane-line::before, .lane-line::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--navy-2); }
+.lane-line::before { left: -2px; }
+.lane-line::after { right: -2px; background: var(--amber); }
+.lane-line i { position: absolute; inset: 0; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.lane:hover .lane-line i { transform: scaleX(1); }
+.lane-meta { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.tag { padding: 2px 9px; border-radius: 999px; background: var(--soft); color: #3A4554; font-size: 12.5px; }
+
+/* 流程 */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; position: relative; }
+.flow::before { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: #DDE3EA; }
+.flow::after { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) .2s; }
+.flow.in::after { transform: scaleX(1); }
+.flow li { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.flow .num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #DDE3EA; color: var(--navy); font-weight: 800;
+  margin-bottom: 10px; position: relative; z-index: 1; transition: border-color .4s, background .4s, color .4s; transition-delay: calc(var(--d, 0) * 180ms + 200ms); }
+.flow.in .num { border-color: var(--amber); background: var(--navy); color: #fff; }
+.flow b { color: var(--navy); font-size: 16.5px; }
+.flow small { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+
+/* 客户中心、司机合作 */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.big-card { border-radius: 28px; padding: 40px 36px; background: var(--soft); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.big-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(11, 37, 69, .1); }
+.big-card h3 { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 32px); color: var(--navy); line-height: 1.2; }
+.big-card p { margin: 0 0 24px; color: var(--muted); }
+.big-card.navy { background: var(--navy); color: #fff; }
+.big-card.navy h3 { color: #fff; }
+.big-card.navy p { color: #C7D3E3; }
+.big-card.navy .eyebrow { color: var(--amber); }
+
+/* 联系我们（深蓝） */
+.contact { background: var(--navy); color: #fff; padding: 96px 0; }
+.contact-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.contact h2 { color: #fff; }
+.phone-big { display: inline-block; margin: 10px 0 14px; font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; letter-spacing: .02em; color: var(--amber); text-decoration: none; font-variant-numeric: tabular-nums; }
+.contact-lines { display: flex; flex-direction: column; gap: 6px; color: #C7D3E3; margin-bottom: 28px; }
+.link-btn { border: 0; background: rgba(255, 255, 255, .12); color: #fff; border-radius: 999px; padding: 2px 10px; margin-left: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+.link-btn:hover { background: rgba(255, 255, 255, .2); }
+.pill.glass-btn { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .22); }
+.pill.glass-btn:hover { background: rgba(255, 255, 255, .18); }
+.qr-row { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.qr { margin: 0; background: #fff; border-radius: 24px; padding: 16px 16px 12px; text-align: center; box-shadow: 0 24px 50px rgba(0, 0, 0, .25); }
+.qr img { display: block; width: 200px; height: 200px; object-fit: contain; border-radius: 10px; }
+.qr figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+/* 表单 */
+.quote { background: #fff; border-radius: 28px; padding: 32px; box-shadow: 0 24px 60px rgba(11, 37, 69, .08); }
+.q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; margin-bottom: 22px; }
+.q-grid .wide { grid-column: 1 / -1; }
+.q-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.q-grid input, .q-grid textarea { font: inherit; font-size: 16px; color: var(--ink); padding: 13px 14px; border-radius: 12px; border: 1px solid transparent; background: var(--soft);
+  transition: background .2s, border-color .2s, box-shadow .2s; }
+.q-grid input:focus, .q-grid textarea:focus { outline: 0; background: #fff; border-color: var(--navy-2); box-shadow: 0 0 0 4px rgba(19, 49, 92, .1); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.fine { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.form-msg { background: #FDECEC; color: #8f1d22; padding: 12px 16px; border-radius: 14px; margin-bottom: 14px; }
+.page-hero { padding: calc(var(--nav-h) + 56px) 0 40px; background: linear-gradient(180deg, #FAFBFC, #fff); }
+.page-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12; color: var(--navy); letter-spacing: -.015em; }
+.done-card { background: #fff; border-radius: 28px; padding: 44px 32px; text-align: center; box-shadow: 0 24px 60px rgba(11, 37, 69, .08); }
+.done-card h2 { margin: 12px 0 6px; color: var(--navy); font-size: 28px; }
+.done-card p { color: var(--muted); margin: 0 0 22px; }
+.done-ic { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #E3F6E8; color: #1a7f37; }
+.done-ic .ic { width: 32px; height: 32px; stroke-width: 2.4; }
+
+/* 页脚 */
+.foot { background: var(--soft); padding: 56px 0 24px; font-size: 14px; color: #3A4554; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.foot-brand { margin-bottom: 8px; }
+.foot-brand .logo { width: 28px; height: 28px; border-radius: 8px; }
+.foot-cols { display: flex; flex-wrap: wrap; gap: 56px; }
+.foot-cols div { display: flex; flex-direction: column; gap: 6px; }
+.foot-cols b { color: var(--navy); margin-bottom: 4px; }
+.foot-cols a { color: #3A4554; text-decoration: none; }
+.foot-cols a:hover { color: var(--navy); }
+.foot-bottom { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.foot-bottom a { color: var(--muted); text-decoration: none; }
+
+/* 手机底部快捷栏 */
+.dock { display: none; }
+.toast { position: fixed; left: 50%; bottom: 96px; z-index: 80; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: rgba(11, 37, 69, .94); color: #fff;
+  padding: 10px 18px; border-radius: 999px; font-size: 15px; transition: opacity .3s var(--ease), transform .3s var(--ease); white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 出现动画（有 JS 才隐藏，没 JS 直接显示） ---------- */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .flow.reveal { transform: none; }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 980px) {
+  .hero-in { grid-template-columns: 1fr; gap: 40px; }
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: 1fr; gap: 18px; padding-left: 4px; }
+  .flow::before, .flow::after { left: 21px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; }
+  .flow::after { transform: scaleY(0); transform-origin: top; }
+  .flow.in::after { transform: scaleY(1); }
+  .flow li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; }
+  .flow .num { grid-row: span 2; margin: 0; }
+  .contact-in { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav .pill { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  body.site { font-size: 16px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .wrap, .wrap.narrow { width: calc(100% - 32px); }
+  .hero { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 56px; }
+  .sec, .contact { padding: 64px 0; }
+  .svc-grid, .why-grid { grid-template-columns: 1fr; }
+  .why-grid { gap: 26px; }
+  .q-grid { grid-template-columns: 1fr; }
+  .quote { padding: 22px 18px; border-radius: 22px; }
+  .big-card { padding: 30px 24px; }
+  .glass { position: static; margin: -28px auto 0; width: max-content; max-width: 92%; }
+  .ch { flex: 1 1 100%; }
+  .dock { display: flex; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; gap: 8px; padding: 8px;
+    border-radius: 20px; background: rgba(255, 255, 255, .82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 10px 30px rgba(11, 37, 69, .16); border: 1px solid rgba(227, 232, 239, .9); }
+  .dock a, .dock button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 4px; border-radius: 14px; border: 0;
+    background: var(--soft); color: var(--navy); font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .dock .dock-main { background: var(--amber); color: var(--navy); }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .route-art #mainRoute { stroke-dashoffset: 0; }
+  .flow::after { transform: none; }
+  .flow .num { border-color: var(--amber); background: var(--navy); color: #fff; }
+}
+</style>
+  
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body class="site">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11.5v9.5H2.5zM14 9.5h4l3.5 3.5v3H14"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v6H4z"/><path d="M4 13h4.5l1 2h5l1-2H20"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5h2.5l-1-4.2"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2v6.3M10 11.2L3.8 9.4M14 11.2l6.2-1.8"/></symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h4.5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5.5L12 3v18M12 9h8v12M3 21h18M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4-5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 12.5h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-wechat" viewBox="0 0 24 24"><path d="M9.5 4.5C5.4 4.5 2.5 7.1 2.5 10.2c0 1.8.9 3.3 2.4 4.4l-.5 2.3 2.7-1.4c.8.2 1.6.3 2.4.3"/><path d="M15.7 9.3c-3.4 0-6.2 2.3-6.2 5.1s2.8 5.1 6.2 5.1c.7 0 1.3-.1 1.9-.3l2.3 1.2-.4-2c1.5-.9 2.5-2.4 2.5-4 0-2.8-2.8-5.1-6.3-5.1z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM12 10v7M9 14l3 3 3-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="奕旺佳物流 首页">
+      <span class="logo"><svg class="ic"><use href="#i-route"/></svg></span>
+      <span class="brand-t"><b>奕旺佳物流</b><small>YIWANGJIA LOGISTICS</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主页导航">
+      
+      <a href="#services">运输服务</a>
+      <a href="#lanes">常跑线路</a>
+      <a href="#flow">合作流程</a>
+      <a href="#customer">客户中心</a>
+      <a href="#customer">司机合作</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a class="pill amber" href="#quote">在线询价</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker reveal">立足遵义 · 服务贵州及周边</p>
+      <h1 class="reveal" style="--d:1">整车运输，按吨结算。</h1>
+      <p class="lead reveal" style="--d:2">纸厂货物、工厂设备、水泥原料、建材大宗。每车留磅单回单，月底在线对账，可开 9% 增值税专用发票。</p>
+      <div class="cta reveal" style="--d:3">
+        <a class="pill navy big" href="#quote">在线询价</a>
+        <a class="pill ghost big" href="tel:13984920980"><svg class="ic"><use href="#i-phone"/></svg>13984920980</a>
+      </div>
+      <ul class="facts reveal" style="--d:4">
+        <li><svg class="ic"><use href="#i-check"/></svg>可按入库吨位结算</li><li><svg class="ic"><use href="#i-check"/></svg>每车磅单回单</li><li><svg class="ic"><use href="#i-check"/></svg>月底在线对账</li><li><svg class="ic"><use href="#i-check"/></svg>可开 9% 专票</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal" style="--d:2" aria-hidden="true">
+      <svg viewBox="0 0 520 440" class="route-art">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#D8DEE7"/></pattern>
+        </defs>
+        <rect x="8" y="8" width="504" height="424" rx="30" fill="#fff"/>
+        <rect x="8" y="8" width="504" height="424" rx="30" fill="url(#dots)" opacity=".8"/>
+        <g class="faint" fill="none" stroke="#C9D3E0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round">
+          <path d="M205 236 C 160 200, 120 160, 96 112"/>
+          <path d="M205 236 C 160 280, 110 320, 80 352"/>
+          <path d="M205 236 C 300 230, 380 220, 452 196"/>
+          <path d="M205 236 C 220 300, 270 350, 300 386"/>
+        </g>
+        <path id="routeBase" d="M222 330 C 205 296, 200 262, 205 236 S 320 118, 424 76" fill="none" stroke="#E7ECF3" stroke-width="7" stroke-linecap="round"/>
+        <path id="mainRoute" d="M222 330 C 205 296, 200 262, 205 236 S 320 118, 424 76" fill="none" stroke="#F5A524" stroke-width="4" stroke-linecap="round"/>
+        <g class="city" font-size="14" fill="#5B6776">
+          <circle cx="96" cy="112" r="5" fill="#9AA8BA"/><text x="62" y="98">成都</text>
+          <circle cx="80" cy="352" r="5" fill="#9AA8BA"/><text x="48" y="378">昆明</text>
+          <circle cx="452" cy="196" r="5" fill="#9AA8BA"/><text x="438" y="222">上海</text>
+          <circle cx="300" cy="386" r="5" fill="#9AA8BA"/><text x="314" y="391">南宁</text>
+          <circle cx="222" cy="330" r="6" fill="#13315C"/><text x="236" y="336" fill="#13315C" font-weight="600">贵阳</text>
+          <circle cx="424" cy="76" r="6" fill="#13315C"/><text x="380" y="58" fill="#13315C" font-weight="600">山东临沂</text>
+        </g>
+        <g class="origin">
+          <circle class="pulse" cx="205" cy="236" r="10" fill="none" stroke="#F5A524" stroke-width="2"/>
+          <circle cx="205" cy="236" r="9" fill="#0B2545"/>
+          <circle cx="205" cy="236" r="3.5" fill="#F5A524"/>
+          <text x="128" y="230" font-size="17" font-weight="700" fill="#0B2545">遵义</text>
+        </g>
+        <g id="truck" transform="translate(222 330)">
+          <circle r="17" fill="#0B2545"/>
+          <use href="#i-truck" x="-10" y="-10" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="glass">
+        <b>每一车都有</b>
+        <span><svg class="ic"><use href="#i-check"/></svg>装货磅单</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>卸货回单</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>月底对账单</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channels">
+  <div class="wrap">
+    <p class="muted center reveal">找我们，用你顺手的方式</p>
+    <div class="ch-row">
+      <a class="ch reveal" href="tel:13984920980"><svg class="ic"><use href="#i-phone"/></svg><span><b>电话</b>13984920980</span></a>
+      <button type="button" class="ch reveal" style="--d:1" data-copy="13984920980"><svg class="ic"><use href="#i-wechat"/></svg><span><b>微信</b>13984920980</span></button>
+      <div class="ch reveal" style="--d:2"><svg class="ic"><use href="#i-truck"/></svg><span><b>货车帮 · 运满满</b>搜 13984920980</span></div>
+      <a class="ch reveal" style="--d:4" href="#quote"><svg class="ic"><use href="#i-send"/></svg><span><b>在线询价</b>填一下，我们打给你</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>运输服务</h2><p>大宗整车，省内省外都跑。按吨或按车计价。</p></div>
+    <div class="svc-grid">
+      
+      
+      <article class="svc reveal" style="--d:0">
+        <span class="svc-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="9" cy="12" r="1.5"/><path d="M9 7h9.5v10H9"/></svg></span>
+        <h3>纸厂货物</h3><p>原纸、纸浆、包装材料，进出纸厂整车运输。</p>
+      </article>
+      
+      <article class="svc reveal" style="--d:1">
+        <span class="svc-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+        <h3>工厂设备</h3><p>机器设备、钢结构件，看尺寸配车，可按车计价。</p>
+      </article>
+      
+      <article class="svc reveal" style="--d:2">
+        <span class="svc-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l4-3 4 3v12M12 21v-9h8v9M2.5 21h19M15 15h2M15 18h2"/></svg></span>
+        <h3>水泥厂原料</h3><p>大宗原料整车直达，按磅单吨位结算。</p>
+      </article>
+      
+      <article class="svc reveal" style="--d:3">
+        <span class="svc-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM3 12h18v4H3zM3 16h18v4H3zM9 8v4M15 12v4M9 16v4"/></svg></span>
+        <h3>建材与大宗</h3><p>建材、普通化工原料等。不接危险货物。</p>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>账清楚，货放心</h2><p>做运输，最怕货没到、账算不清。我们把每一步都留下来。</p></div>
+    <div class="why-grid">
+      <div class="why reveal" style="--d:0"><svg class="ic"><use href="#i-chart"/></svg><h3>按吨结算</h3><p>可按卸货（入库）吨位结算，以磅单为准。</p></div>
+      <div class="why reveal" style="--d:1"><svg class="ic"><use href="#i-filecheck"/></svg><h3>单据齐全</h3><p>每车留装货磅单和卸货回单，随时可查。</p></div>
+      <div class="why reveal" style="--d:2"><svg class="ic"><use href="#i-phone"/></svg><h3>在线对账</h3><p>月底发对账链接，手机上看明细、点确认、下载 Excel。</p></div>
+      <div class="why reveal" style="--d:3"><svg class="ic"><use href="#i-receipt"/></svg><h3>可开专票</h3><p>可开 9% 增值税专用发票，按对账单开。</p></div>
+      <div class="why reveal" style="--d:4"><svg class="ic"><use href="#i-truck"/></svg><h3>熟车调度</h3><p>常跑线路有熟悉的司机和车，装货前确认车况。</p></div>
+      <div class="why reveal" style="--d:5"><svg class="ic"><use href="#i-home"/></svg><h3>就在遵义</h3><p>公司在遵义本地，有事可以当面谈。</p></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lanes">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>常跑线路</h2><p>下面是常跑的方向。别的线路也可以问。</p></div>
+    
+    <div class="seg reveal" role="group" aria-label="线路分组">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" data-group="all" aria-pressed="true">全部</button>
+      <button type="button" data-group="省内" aria-pressed="false">省内</button><button type="button" data-group="跨省" aria-pressed="false">跨省</button>
+    </div>
+    
+    <div class="lane-grid">
+      
+      <div class="lane reveal" style="--d:0" data-group="省内">
+        <div class="lane-route"><b>贵阳</b><span class="lane-line"><i></i></span><b>遵义</b></div>
+        <div class="lane-meta"><span class="tag">省内</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:1" data-group="省内">
+        <div class="lane-route"><b>贵阳</b><span class="lane-line"><i></i></span><b>贵定</b></div>
+        <div class="lane-meta"><span class="tag">省内</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:2" data-group="省内">
+        <div class="lane-route"><b>六盘水</b><span class="lane-line"><i></i></span><b>福泉</b></div>
+        <div class="lane-meta"><span class="tag">省内</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:3" data-group="省内">
+        <div class="lane-route"><b>凯里</b><span class="lane-line"><i></i></span><b>贵定</b></div>
+        <div class="lane-meta"><span class="tag">省内</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:4" data-group="省内">
+        <div class="lane-route"><b>德江</b><span class="lane-line"><i></i></span><b>铜仁</b></div>
+        <div class="lane-meta"><span class="tag">省内</span><span>纸厂货</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:0" data-group="跨省">
+        <div class="lane-route"><b>贵阳</b><span class="lane-line"><i></i></span><b>山东临沂</b></div>
+        <div class="lane-meta"><span class="tag">跨省</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:1" data-group="跨省">
+        <div class="lane-route"><b>成都</b><span class="lane-line"><i></i></span><b>西安</b></div>
+        <div class="lane-meta"><span class="tag">跨省</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:2" data-group="跨省">
+        <div class="lane-route"><b>昆明</b><span class="lane-line"><i></i></span><b>贵定</b></div>
+        <div class="lane-meta"><span class="tag">跨省</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:3" data-group="跨省">
+        <div class="lane-route"><b>南宁</b><span class="lane-line"><i></i></span><b>贵州</b></div>
+        <div class="lane-meta"><span class="tag">跨省</span></div>
+      </div>
+      
+      <div class="lane reveal" style="--d:4" data-group="跨省">
+        <div class="lane-route"><b>贵州</b><span class="lane-line"><i></i></span><b>上海、天津、大连</b></div>
+        <div class="lane-meta"><span class="tag">跨省</span></div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>合作流程</h2><p>七步，每一步都有记录。</p></div>
+    <ol class="flow reveal">
+      
+      <li style="--d:0"><span class="num">1</span><b>发需求</b><small>线路、货物、吨数、装货时间</small></li>
+      
+      <li style="--d:1"><span class="num">2</span><b>报价</b><small>按吨或按车，说清含不含税</small></li>
+      
+      <li style="--d:2"><span class="num">3</span><b>派车</b><small>发车牌、司机、电话给你</small></li>
+      
+      <li style="--d:3"><span class="num">4</span><b>装货过磅</b><small>拍装货磅单</small></li>
+      
+      <li style="--d:4"><span class="num">5</span><b>运输到达</b><small>到了通知你</small></li>
+      
+      <li style="--d:5"><span class="num">6</span><b>卸货回单</b><small>拍卸货回单</small></li>
+      
+      <li style="--d:6"><span class="num">7</span><b>对账开票</b><small>月底在线对账，按单开票</small></li>
+      
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="customer">
+  <div class="wrap duo">
+    <div class="big-card reveal">
+      <span class="eyebrow">客户中心</span>
+      <h3>老客户，在手机上对账</h3>
+      <p>每月我们把对账链接发给你。打开就能看每一车的日期、车牌、吨位、运费；没问题点“确认无误”，也能下载 Excel。</p>
+      <a class="pill ghost" href="#contact">要对账链接，联系我们</a>
+    </div>
+    <div class="big-card navy reveal" style="--d:1">
+      <span class="eyebrow">司机合作</span>
+      <h3>常跑贵州的车，登记一下</h3>
+      <p>留下车牌、车型和常跑线路。有合适的货，优先打给你。</p>
+      <a class="pill amber" href="tel:13984920980">打电话登记</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="reveal">
+      <span class="eyebrow light">联系我们</span>
+      <h2>有货要发，打个电话就行</h2>
+      <a class="phone-big" href="tel:13984920980">13984920980</a>
+      <div class="contact-lines">
+        <span>货车帮 · 运满满：搜 13984920980</span>
+        <span>微信：13984920980（手机同号）
+          <button type="button" class="link-btn" data-copy="13984920980">复制</button></span>
+        <span>地址：贵州省遵义市播州区传化物流园区</span>
+      </div>
+      <div class="cta">
+        <a class="pill amber big" href="tel:13984920980"><svg class="ic"><use href="#i-phone"/></svg>打电话</a>
+        <a class="pill glass-btn big" href="#quote">在线询价</a>
+      </div>
+    </div>
+    <div class="qr-row reveal" style="--d:1">
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="quote">
+  <div class="wrap narrow">
+    
+    <div class="sec-head reveal center"><h2>在线询价</h2><p>打个电话或加微信，告诉我们起运地、到达地、货物、吨数和装货时间。</p></div>
+    <div class="done-card reveal">
+      <a class="phone-big" style="color:var(--navy)" href="tel:13984920980">13984920980</a>
+      <p>微信同号，加的时候备注“发货”。</p>
+      <div class="cta center">
+        <a class="pill amber big" href="tel:13984920980">打电话</a>
+        <button type="button" class="pill ghost big" data-copy="13984920980">复制微信号</button>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="brand foot-brand"><span class="logo"><svg class="ic"><use href="#i-route"/></svg></span><b>奕旺佳物流</b></div>
+      <p class="muted">立足遵义 · 服务贵州及周边</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <b>公司</b>
+        <span>遵义奕旺佳物流有限公司</span><span>贵州鑫奕旺物流有限责任公司</span>
+        <span>贵州省遵义市播州区传化物流园区</span>
+      </div>
+      <div>
+        <b>联系</b>
+        <a href="tel:13984920980">电话 13984920980</a>
+        <span>微信 13984920980</span>
+        <span>货车帮 · 运满满 13984920980</span>
+        <a href="#quote">在线询价</a>
+        
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 奕旺佳物流</span>
+    
+    
+  </div>
+</footer>
+
+<nav class="dock" aria-label="快捷联系">
+  <a href="tel:13984920980"><svg class="ic"><use href="#i-phone"/></svg>打电话</a>
+  <button type="button" data-copy="13984920980"><svg class="ic"><use href="#i-wechat"/></svg>加微信</button>
+  <a href="#quote" class="dock-main"><svg class="ic"><use href="#i-send"/></svg>在线询价</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>// 公司主页的交互：导航变磨砂、内容滚到才出现、首屏线路画出来、线路分组切换、复制微信号。
+// 动效只跑一次；系统设置了“减少动态效果”时全部直接显示。
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 导航：离开顶部后变半透明磨砂
+  var nav = document.getElementById("nav");
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 滚到才出现（只出现一次）
+  var els = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function (e) { e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  // 首屏：线路从贵阳经遵义画到山东临沂，小车跟着走一趟，到了起点闪三下
+  var path = document.getElementById("mainRoute");
+  var truck = document.getElementById("truck");
+  var art = document.querySelector(".hero-art");
+  if (path && truck && path.getTotalLength) {
+    var len = path.getTotalLength();
+    var place = function (t) {
+      var p = path.getPointAtLength(len * t);
+      truck.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    };
+    if (reduce) {
+      path.style.strokeDasharray = "none";
+      path.style.strokeDashoffset = "0";
+      place(1);
+    } else {
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      place(0);
+      var start = null, delay = 600, dur = 2800;
+      var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      var step = function (ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, Math.max(0, (ts - start - delay) / dur));
+        var e = ease(t);
+        path.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
+        place(e);
+        if (t < 1) requestAnimationFrame(step);
+        else if (art) art.classList.add("arrived");
+      };
+      requestAnimationFrame(step);
+    }
+  }
+
+  // 线路分组：分段选择器，白色滑块跟着走
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    var thumb = seg.querySelector(".seg-thumb");
+    var btns = seg.querySelectorAll("button");
+    var cards = document.querySelectorAll(".lane");
+    function select(b) {
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if (thumb) {
+        thumb.style.width = b.offsetWidth + "px";
+        thumb.style.transform = "translateX(" + b.offsetLeft + "px)";
+      }
+      var g = b.getAttribute("data-group");
+      cards.forEach(function (c) {
+        var show = g === "all" || c.getAttribute("data-group") === g;
+        c.hidden = !show;
+        if (show) c.classList.add("in");
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { select(b); }); });
+    if (btns.length) select(btns[0]);
+    window.addEventListener("resize", function () {
+      var on = seg.querySelector('[aria-pressed="true"]');
+      if (on) select(on);
+    });
+  });
+
+  // 复制微信号
+  var toastEl = document.getElementById("toast");
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._h);
+    toastEl._h = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-copy");
+      var ok = function () { toast("微信号已复制：" + v + "，去微信里添加"); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(v).then(ok, function () { toast("微信号：" + v); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = v;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { toast("微信号：" + v); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
